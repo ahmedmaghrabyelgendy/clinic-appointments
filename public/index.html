@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة النور — حجز موعد</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>عيادة النور — حجز موعد</h1>
+  <div class="topbar-info">
+    <span id="userBadge" class="badge hidden"></span>
+    <button id="logoutBtn" class="btn small hidden">تسجيل الخروج</button>
+    <a class="btn small" href="/manage">الإدارة</a>
+  </div>
+</header>
+
+<div id="loginCard" class="card center">
+  <h2>تسجيل الدخول</h2>
+  <p class="muted">للدخول كمريض تجريبي: <b>patient</b> / <b>1111</b> — أو احجز كضيف بدون دخول.</p>
+  <input id="username" placeholder="اسم المستخدم" autocomplete="username">
+  <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+  <button id="loginBtn" class="btn primary" style="width:100%">دخول</button>
+  <p id="loginError" class="error"></p>
+</div>
+
+<div class="pos-grid">
+  <div class="card">
+    <h2>احجز موعدك</h2>
+    <div id="doctorList"><p class="muted">جاري تحميل الأطباء…</p></div>
+    <label>التاريخ
+      <input id="dateInput" type="date">
+    </label>
+    <div id="slots" class="slots"></div>
+    <p id="slotInfo" class="muted"></p>
+    <input id="patientName" placeholder="اسم المريض">
+    <input id="patientPhone" placeholder="رقم الهاتف (مثال: 01001234567)" dir="ltr" style="text-align:right">
+    <button id="bookBtn" class="btn primary" style="width:100%">تأكيد الحجز</button>
+    <p id="bookMsg"></p>
+  </div>
+
+  <div class="card">
+    <h2>مواعيدي</h2>
+    <p class="muted">سجّل الدخول كمريض لعرض مواعيدك ودفعها أو إلغائها.</p>
+    <div id="myAppts"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

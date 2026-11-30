@@ -1,0 +1,5 @@
+node_modules/
+data/
+*.log
+# Font binaries are decoded from the .ttf.b64 text files on first use
+*.ttf

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيادة النور — الإدارة</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>إدارة العيادة</h1>
+  <div class="topbar-info">
+    <span id="userBadge" class="badge hidden"></span>
+    <button id="logoutBtn" class="btn small hidden">تسجيل الخروج</button>
+    <a class="btn small" href="/">صفحة الحجز</a>
+  </div>
+</header>
+
+<div id="loginCard" class="card center">
+  <h2>تسجيل الدخول</h2>
+  <p class="muted">مدير: <b>admin</b> / <b>1234</b> — طبيب: <b>doctor</b> / <b>2222</b></p>
+  <input id="username" placeholder="اسم المستخدم" autocomplete="username">
+  <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+  <button id="loginBtn" class="btn primary" style="width:100%">دخول</button>
+  <p id="loginError" class="error"></p>
+</div>
+
+<div id="main" class="hidden">
+  <div class="card">
+    <h2>لوحة اليوم — <span id="todayLabel"></span></h2>
+    <div id="stats" class="stats"></div>
+    <label>التاريخ
+      <input id="dateInput" type="date">
+    </label>
+    <label>الطبيب
+      <select id="doctorFilter"><option value="">كل الأطباء</option></select>
+    </label>
+    <button id="refreshBtn" class="btn">تحديث</button>
+    <button id="runDueBtn" class="btn">تشغيل التذكيرات المستحقة</button>
+    <span id="runDueMsg" class="muted"></span>
+    <div id="appts"></div>
+  </div>
+
+  <div class="card">
+    <h2>إنشاء زيارة طبية</h2>
+    <p class="muted">اختر موعدا محجوزا أو مؤكدا من القائمة أعلاه (زر «زيارة جديدة»)، أو اكتب رقم الموعد.</p>
+    <label>رقم الموعد <input id="visitApptId" type="number" placeholder="مثال: 1"></label>
+    <input id="diagnosis" placeholder="التشخيص">
+    <input id="visitNotes" placeholder="ملاحظات الزيارة">
+    <textarea id="historyEntries" rows="2" placeholder="سجل طبي جديد (سطر لكل بند — اختياري)"></textarea>
+    <button id="visitBtn" class="btn primary">حفظ الزيارة وإتمام الموعد</button>
+    <p id="visitMsg"></p>
+    <div id="rxBox" class="hidden">
+      <h3>روشتة للزيارة رقم <span id="rxVisitId"></span></h3>
+      <div id="rxItems"></div>
+      <button id="addItemBtn" class="btn small">+ إضافة دواء</button>
+      <button id="rxBtn" class="btn primary">إصدار الروشتة</button>
+      <p id="rxMsg"></p>
+      <p><a id="rxPdfLink" class="btn hidden" target="_blank">فتح الروشتة PDF</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="/manage.js"></script>
+</body>
+</html>
